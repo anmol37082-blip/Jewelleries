@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Shyam Jewellers | Luxury Heritage Jewelry</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --gold-primary: #D4AF37;
+            --gold-light: #F4E4BC;
+            --gold-dark: #AA8C2C;
+            --maroon: #800020;
+            --cream: #FDF8F3;
+        }
+        
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            overflow-x: hidden;
+        }
+        
+        .font-serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        .text-gold { color: var(--gold-primary); }
+        .bg-gold { background-color: var(--gold-primary); }
+        .border-gold { border-color: var(--gold-primary); }
+        
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom Scrollbar - Mobile optimized */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold-primary);
+            border-radius: 4px;
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        
+        /* Hero Slider */
+        .hero-slide {
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            position: absolute;
+            inset: 0;
+        }
+        
+        .hero-slide.active {
+            opacity: 1;
+        }
+        
+        /* Mobile Touch Optimized Product Cards */
+        .product-card {
+            transition: all 0.3s ease;
+            touch-action: manipulation;
+        }
+        
+        .product-card:active {
+            transform: scale(0.98);
+        }
+        
+        .product-image {
+            transition: transform 0.5s ease;
+        }
+        
+        /* Mobile Menu - Full Screen */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        /* Bottom Navigation for Mobile */
+        .bottom-nav {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .bottom-nav {
+                display: flex;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: white;
+                border-top: 1px solid #e5e7eb;
+                z-index: 50;
+                padding-bottom: env(safe-area-inset-bottom);
+            }
+            
+            .main-content {
+                padding-bottom: 80px;
+            }
+        }
+        
+        /* Marquee */
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 25s linear infinite;
+        }
+        
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        /* Navigation Link Hover */
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: var(--gold-primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Cart Sidebar */
+        .cart-sidebar {
+            transform: translateX(100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .cart-sidebar.open {
+            transform: translateX(0);
+        }
+        
+        /* Stagger Animation for Grid Items */
+        .stagger-item {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .stagger-item.visible {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+        
+        /* Touch Feedback */
+        .touch-feedback:active {
+            opacity: 0.7;
+        }
+        
+        /* Image Loading Placeholder */
+        .img-skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        
+        /* Prevent Text Selection on Buttons */
+        button, a {
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        
+        /* Safe Area for Notch Phones */
+        .safe-top {
+            padding-top: env(safe-area-inset-top);
+        }
+        
+        .safe-bottom {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800 main-content">
+
+    <!-- Top Bar - Hidden on small mobile -->
+    <div class="bg-gray-900 text-white text-xs py-2 px-4 hidden sm:block">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <span class="flex items-center gap-1">
+                    <i data-lucide="phone" class="w-3 h-3"></i>
+                    +91 98765 43210
+                </span>
+                <span class="flex items-center gap-1">
+                    <i data-lucide="map-pin" class="w-3 h-3"></i>
+                    Johari Bazaar, Jaipur
+                </span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span>Free Shipping on Orders Above ₹50,000</span>
+                <div class="flex gap-3">
+                    <a href="#" class="hover:text-yellow-400 transition">हिंदी</a>
+                    <span>|</span>
+                    <a href="#" class="hover:text-yellow-400 transition">EN</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100 safe-top">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 sm:gap-3">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center text-white font-serif text-lg sm:text-2xl font-bold shadow-lg">
+                        SJ
+                    </div>
+                    <div class="hidden sm:block">
+                        <h1 class="font-serif text-xl sm:text-2xl font-bold text-gray-900 tracking-wide">SHYAM JEWELLERS</h1>
+                        <p class="text-xs text-gold tracking-widest uppercase">Since 1952</p>
+                    </div>
+                    <div class="sm:hidden">
+                        <h1 class="font-serif text-lg font-bold text-gray-900">SHYAM</h1>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#" class="nav-link text-sm font-medium text-gray-700 hover:text-gray-900">HOME</a>
+                    <a href="#collections" class="nav-link text-sm font-medium text-gray-700 hover:text-gray-900">COLLECTIONS</a>
+                    <div class="relative group">
+                        <button class="nav-link text-sm font-medium text-gray-700 hover:text-gray-900 flex items-center gap-1">
+                            CATEGORIES
+                            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </button>
+                        <div class="absolute top-full left-0 w-64 bg-white shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                            <div class="p-4 space-y-3">
+                                <a href="#" class="block text-sm text-gray-600 hover:text-gold transition">Bridal Collection</a>
+                                <a href="#" class="block text-sm text-gray-600 hover:text-gold transition">Kundan & Polki</a>
+                                <a href="#" class="block text-sm text-gray-600 hover:text-gold transition">Diamond Jewelry</a>
+                                <a href="#" class="block text-sm text-gray-600 hover:text-gold transition">Gold Coins</a>
+                                <a href="#" class="block text-sm text-gray-600 hover:text-gold transition">Temple Jewelry</a>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#about" class="nav-link text-sm font-medium text-gray-700 hover:text-gray-900">OUR STORY</a>
+                    <a href="#contact" class="nav-link text-sm font-medium text-gray-700 hover:text-gray-900">CONTACT</a>
+                </div>
+
+                <!-- Icons -->
+                <div class="flex items-center gap-2 sm:gap-4">
+                    <button class="p-2 hover:bg-gray-100 rounded-full transition touch-feedback">
+                        <i data-lucide="search" class="w-5 h-5 text-gray-700"></i>
+                    </button>
+                    <button class="p-2 hover:bg-gray-100 rounded-full transition touch-feedback relative hidden sm:block">
+                        <i data-lucide="heart" class="w-5 h-5 text-gray-700"></i>
+                        <span class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">3</span>
+                    </button>
+                    <button class="p-2 hover:bg-gray-100 rounded-full transition touch-feedback relative" onclick="toggleCart()">
+                        <i data-lucide="shopping-bag" class="w-5 h-5 text-gray-700"></i>
+                        <span class="absolute -top-1 -right-1 w-4 h-4 bg-gold text-white text-xs rounded-full flex items-center justify-center">2</span>
+                    </button>
+                    <button class="lg:hidden p-2 hover:bg-gray-100 rounded-full transition touch-feedback" onclick="toggleMobileMenu()">
+                        <i data-lucide="menu" class="w-5 h-5 text-gray-700"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu - Full Screen Overlay -->
+    <div id="mobileMenu" class="mobile-menu fixed inset-0 bg-white z-50 lg:hidden overflow-y-auto">
+        <div class="p-4 sm:p-6">
+            <div class="flex justify-between items-center mb-8">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center text-white font-serif text-lg font-bold">SJ</div>
+                    <span class="font-serif text-xl font-bold">Menu</span>
+                </div>
+                <button onclick="toggleMobileMenu()" class="p-2 hover:bg-gray-100 rounded-full touch-feedback">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-1">
+                <a href="#" class="block py-4 text-lg font-medium text-gray-900 border-b border-gray-100 flex justify-between items-center touch-feedback" onclick="toggleMobileMenu()">
+                    Home
+                    <i data-lucide="chevron-right" class="w-5 h-5 text-gray-400"></i>
+                </a>
+                <a href="#collections" class="block py-4 text-lg font-medium text-gray-900 border-b border-gray-100 flex justify-between items-center touch-feedback" onclick="toggleMobileMenu()">
+                    Collections
+                    <i data-lucide="chevron-right" class="w-5 h-5 text-gray-400"></i>
+                </a>
+                <div class="py-4 border-b border-gray-100">
+                    <p class="text-sm text-gray-500 mb-3 uppercase tracking-wider">Categories</p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <a href="#" class="p-3 bg-gray-50 rounded-lg text-sm font-medium text-gray-700 touch-feedback">Bridal</a>
+                        <a href="#" class="p-3 bg-gray-50 rounded-lg text-sm font-medium text-gray-700 touch-feedback">Kundan</a>
+                        <a href="#" class="p-3 bg-gray-50 rounded-lg text-sm font-medium text-gray-700 touch-feedback">Diamond</a>
+                        <a href="#" class="p-3 bg-gray-50 rounded-lg text-sm font-medium text-gray-700 touch-feedback">Gold Coins</a>
+                    </div>
+                </div>
+                <a href="#about" class="block py-4 text-lg font-medium text-gray-900 border-b border-gray-100 flex justify-between items-center touch-feedback" onclick="toggleMobileMenu()">
+                    Our Story
+                    <i data-lucide="chevron-right" class="w-5 h-5 text-gray-400"></i>
+                </a>
+                <a href="#contact" class="block py-4 text-lg font-medium text-gray-900 border-b border-gray-100 flex justify-between items-center touch-feedback" onclick="toggleMobileMenu()">
+                    Contact
+                    <i data-lucide="chevron-right" class="w-5 h-5 text-gray-400"></i>
+                </a>
+            </div>
+
+            <div class="mt-8 space-y-4">
+                <button class="w-full py-4 bg-gold text-white font-medium rounded-lg touch-feedback flex items-center justify-center gap-2">
+                    <i data-lucide="user" class="w-5 h-5"></i>
+                    My Account
+                </button>
+                <div class="flex gap-4 justify-center">
+                    <a href="#" class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center touch-feedback">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center touch-feedback">
+                        <i data-lucide="facebook" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center touch-feedback">
+                        <i data-lucide="twitter" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section - Mobile Optimized -->
+    <section class="relative h-[70vh] sm:h-[80vh] lg:h-[85vh] overflow-hidden bg-gray-900">
+        <div id="heroSlider" class="relative h-full">
+            <!-- Slide 1 -->
+            <div class="hero-slide active">
+                <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=1920&h=1080&fit=crop" alt="Bridal Jewelry" class="absolute inset-0 w-full h-full object-cover opacity-70">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent sm:bg-gradient-to-r sm:from-black/70 sm:via-black/40 sm:to-transparent"></div>
+                <div class="relative h-full max-w-7xl mx-auto px-4 flex items-end sm:items-center pb-20 sm:pb-0">
+                    <div class="max-w-lg sm:max-w-2xl text-white space-y-4 sm:space-y-6 animate-fade-in-up">
+                        <p class="text-gold text-xs sm:text-sm tracking-[0.2em] sm:tracking-[0.3em] uppercase font-medium">Bridal Collection 2024</p>
+                        <h2 class="font-serif text-3xl sm:text-5xl md:text-7xl font-bold leading-tight">
+                            Timeless Elegance<br>
+                            <span class="italic text-gold">For Your Special Day</span>
+                        </h2>
+                        <p class="text-gray-300 text-sm sm:text-lg max-w-md sm:max-w-lg hidden sm:block">Discover our exquisite bridal collection featuring traditional Kundan, Polki, and Diamond sets crafted by master artisans.</p>
+                        <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-2 sm:pt-4">
+                            <button class="px-6 sm:px-8 py-3 sm:py-4 bg-gold text-white text-sm sm:text-base font-medium rounded-sm hover:bg-yellow-600 transition duration-300 flex items-center justify-center gap-2 touch-feedback">
+                                Explore Collection
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                            <button class="px-6 sm:px-8 py-3 sm:py-4 border border-white text-white text-sm sm:text-base font-medium rounded-sm hover:bg-white hover:text-gray-900 transition duration-300 touch-feedback">
+                                Book Appointment
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 2 -->
+            <div class="hero-slide">
+                <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=1920&h=1080&fit=crop" alt="Gold Jewelry" class="absolute inset-0 w-full h-full object-cover opacity-70">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent sm:bg-gradient-to-r sm:from-black/70 sm:via-black/40 sm:to-transparent"></div>
+                <div class="relative h-full max-w-7xl mx-auto px-4 flex items-end sm:items-center pb-20 sm:pb-0">
+                    <div class="max-w-lg sm:max-w-2xl text-white space-y-4 sm:space-y-6">
+                        <p class="text-gold text-xs sm:text-sm tracking-[0.2em] sm:tracking-[0.3em] uppercase font-medium">Heritage Collection</p>
+                        <h2 class="font-serif text-3xl sm:text-5xl md:text-7xl font-bold leading-tight">
+                            Pure 22KT<br>
+                            <span class="italic text-gold">Hallmarked Gold</span>
+                        </h2>
+                        <p class="text-gray-300 text-sm sm:text-lg max-w-md sm:max-w-lg hidden sm:block">BIS Hallmarked gold jewelry with 100% purity guarantee. From traditional designs to contemporary styles.</p>
+                        <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-2 sm:pt-4">
+                            <button class="px-6 sm:px-8 py-3 sm:py-4 bg-gold text-white text-sm sm:text-base font-medium rounded-sm hover:bg-yellow-600 transition duration-300 flex items-center justify-center gap-2 touch-feedback">
+                                Shop Now
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slider Controls - Mobile Optimized -->
+        <div class="absolute bottom-4 sm:bottom-8 left-1/2 transform -translate-x-1/2 flex gap-2 sm:gap-3">
+            <button onclick="changeSlide(0)" class="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-white/50 hover:bg-white transition slider-dot active"></button>
+            <button onclick="changeSlide(1)" class="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-white/50 hover:bg-white transition slider-dot"></button>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-4 sm:bottom-8 right-4 sm:right-8 animate-bounce hidden sm:block">
+            <i data-lucide="chevron-down" class="w-6 h-6 text-white/70"></i>
+        </div>
+    </section>
+
+    <!-- Marquee - Smaller on mobile -->
+    <div class="bg-gray-900 text-white py-2 sm:py-3 overflow-hidden">
+        <div class="marquee-container">
+            <div class="marquee-content text-xs sm:text-sm tracking-widest">
+                ✦ BIS HALLMARKED GOLD ✦ 100% CERTIFIED DIAMONDS ✦ LIFETIME EXCHANGE ✦ FREE INSURANCE ✦ CUSTOM DESIGNS ✦ INTERNATIONAL SHIPPING ✦ BIS HALLMARKED GOLD ✦ 100% CERTIFIED DIAMONDS ✦ LIFETIME EXCHANGE ✦ FREE INSURANCE ✦ CUSTOM DESIGNS ✦ INTERNATIONAL SHIPPING
+            </div>
+        </div>
+    </div>
+
+    <!-- Categories Section - Mobile Grid -->
+    <section id="collections" class="py-12 sm:py-20 px-4 max-w-7xl mx-auto">
+        <div class="text-center mb-8 sm:mb-16">
+            <p class="text-gold text-xs sm:text-sm tracking-[0.2em] sm:tracking-[0.3em] uppercase mb-2 sm:mb-3">Curated Collections</p>
+            <h3 class="font-serif text-2xl sm:text-4xl md:text-5xl font-bold text-gray-900">Shop by Category</h3>
+            <div class="w-16 sm:w-24 h-0.5 sm:h-1 bg-gold mx-auto mt-4 sm:mt-6"></div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+            <!-- Category 1 -->
+            <div class="group relative overflow-hidden rounded-lg cursor-pointer h-48 sm:h-80 lg:h-96 touch-feedback stagger-item">
+                <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&h=800&fit=crop" alt="Bridal" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 p-3 sm:p-6 text-white">
+                    <h4 class="font-serif text-lg sm:text-2xl font-bold mb-1 sm:mb-2">Bridal Sets</h4>
+                    <p class="text-xs sm:text-sm text-gray-300 mb-2 sm:mb-4 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition duration-300">Complete wedding jewelry solutions</p>
+                    <span class="inline-flex items-center gap-1 sm:gap-2 text-gold text-xs sm:text-base font-medium">
+                        Explore <i data-lucide="arrow-right" class="w-3 h-3 sm:w-4 sm:h-4"></i>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Category 2 -->
+            <div class="group relative overflow-hidden rounded-lg cursor-pointer h-48 sm:h-80 lg:h-96 touch-feedback stagger-item">
+                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&h=800&fit=crop" alt="Necklaces" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 p-3 sm:p-6 text-white">
+                    <h4 class="font-serif text-lg sm:text-2xl font-bold mb-1 sm:mb-2">Necklaces</h4>
+                    <p class="text-xs sm:text-sm text-gray-300 mb-2 sm:mb-4 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition duration-300">From chokers to long haar</p>
+                    <span class="inline-flex items-center gap-1 sm:gap-2 text-gold text-xs sm:text-base font-medium">
+                        Explore <i data-lucide="arrow-right" class="w-3 h-3 sm:w-4 sm:h-4"></i>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Category 3 -->
+            <div class="group relative overflow-hidden rounded-lg cursor-pointer h-48 sm:h-80 lg:h-96 touch-feedback stagger-item">
+                <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&h=800&fit=crop" alt="Rings" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 p-3 sm:p-6 text-white">
+                    <h4 class="font-serif text-lg sm:text-2xl font-bold mb-1 sm:mb-2">Rings</h4>
+                    <p class="text-xs sm:text-sm text-gray-300 mb-2 sm:mb-4 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition duration-300">Engagement & cocktail rings</p>
+                    <span class="inline-flex items-center gap-1 sm:gap-2 text-gold text-xs sm:text-base font-medium">
+                        Explore <i data-lucide="arrow-right" class="w-3 h-3 sm:w-4 sm:h-4"></i>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Category 4 -->
+            <div class="group relative overflow-hidden rounded-lg cursor-pointer h-48 sm:h-80 lg:h-96 touch-feedback stagger-item">
+                <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600&h=800&fit=crop" alt="Earrings" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 p-3 sm:p-6 text-white">
+                    <h4 class="font-serif text-lg sm:text-2xl font-bold mb-1 sm:mb-2">Earrings</h4>
+                    <p class="text-xs sm:text-sm text-gray-300 mb-2 sm:mb-4 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition duration-300">Jhumkas, studs & danglers</p>
+                    <span class="inline-flex items-center gap-1 sm:gap-2 text-gold text-xs sm:text-base font-medium">
+                        Explore <i data-lucide="arrow-right" class="w-3 h-3 sm:w-4 sm:h-4"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products - Mobile Optimized Grid -->
+    <section class="py-12 sm:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-6 sm:mb-12 gap-4">
+                <div>
+                    <p class="text-gold text-xs sm:text-sm tracking-[0.2em] sm:tracking-[0.3em] uppercase mb-2 sm:mb-3">Best Sellers</p>
+                    <h3 class="font-serif text-2xl sm:text-4xl font-bold text-gray-900">Featured Products</h3>
+                </div>
+                <a href="#" class="flex items-center gap-2 text-gray-600 hover:text-gold transition text-sm sm:text-base touch-feedback">
+                    View All <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-8">
+                <!-- Product 1 -->
+                <div class="product-card group bg-gray-50 rounded-lg overflow-hidden touch-feedback stagger-item">
+                    <div class="relative overflow-hidden aspect-square">
+                        <img src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=600&h=600&fit=crop" alt="Kundan Set" class="product-image w-full h-full object-cover">
+                        <div class="absolute top-2 sm:top-4 left-2 sm:left-4">
+                            <span class="bg-red-500 text-white text-[10px] sm:text-xs px-2 sm:px-3 py-0.5 sm:py-1 rounded-full">New</span>
+                        </div>
+                        <div class="absolute top-2 sm:top-4 right-2 sm:right-4 sm:opacity-0 sm:group-hover:opacity-100 transition duration-300 flex sm:block gap-1 sm:gap-2 sm:space-y-2">
+                            <button class="w-8 h-8 sm:w-10 sm:h-10 bg-white rounded-full shadow-md flex items-center justify-center hover:bg-gold hover:text-white transition touch-feedback">
+                                <i data-lucide="heart" class="w-3 h-3 sm:w-4 sm:h-4"></i>
+                            </button>
+                            <button class="w-8 h-8 sm:w-10 sm:h-10 bg-white rounded-full shadow-md flex items-center justify-center hover:bg-gold hover:text-white transition touch-feedback hidden sm:flex">
+                                <i data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <button class="absolute bottom-0 left-0 right-0 bg-gray-900 text-white py-2 sm:py-3 text-xs sm:text-sm sm:translate-y-full sm:group-hover:translate-y-0 transition duration-300 font-medium touch-feedback">
+                            Add to Cart
+                        </button>
+                    </div>
+                    <div class="p-2 sm:p-4">
+                        <p class="text-[10px] sm:text-xs text-gray-500 mb-0.5 sm:mb-1">Bridal Collection</p>
+                        <h4 class="font-serif text-sm sm:text-lg font-semibold text-gray-900 mb-1 sm:mb-2 line-clamp-1">Royal Kundan Necklace Set</h4>
+                        <div class="flex items-center gap-1 sm:gap-2">
+                            <span class="text-gold font-bold text-sm sm:text-lg">₹2,45,000</span>
+                            <span class="text-gray-400 text-xs sm:text-sm line-through">₹2,80,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card group bg-gray-50 rounded-lg overflow-hidden touch-feedback stagger-item">
+                    <div class="relative overflow-hidden aspect-square">
+                        <img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=600&h=600&fit=crop" alt="Diamond Ring" class="product-image w-full h-full object-cover">
+                        <div class="absolute top-2 sm:top-4 right-2 sm:right-4 sm:opacity-0 sm:group-hover:opacity-100 transition duration-300 flex sm:block gap-1 sm:gap-2 sm:space-y-2">
+                            <button class="w-8 h-8 sm:w-10 sm:h-10 bg-white rounded-full shadow-md flex items-center justify-center hover:bg-gold hover:text-white transition touch-feedback">
+                                <i data-lucide="heart" class="w-3 h-3 sm:w-4 sm:h-4"></i>
+                            </button>
+                        </div>
+                        <button class="absolute bottom-0 left-0 right-0 bg-gray-900 text-white py-2 sm:py-3 text-xs sm:text-sm sm:translate-y-full sm:group-hover:translate-y-0 transition duration-300 font-medium touch-feedback">
+                            Add to Cart
+                        </button>
+                    </div>
+                    <div class="p-2 sm:p-4">
+                        <p class="text-[10px] sm:text-xs text-gray-500 mb-0.5 sm:mb-1">Diamond Collection</p>
+                        <h4 class="font-serif text-sm sm:text-lg font-semibold text-gray-900 mb-1 sm:mb-2 line-clamp-1">Solitaire Engagement Ring</h4>
+                        <div class="flex items-center gap-1 sm:gap-2">
+                            <span class="text-gold font-bold text-sm sm:text-lg">₹1,85,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card group bg-gray-50 rounded-lg overflow-hidden touch-feedback stagger-item">
+                    <div class="relative overflow-hidden aspect-square">
+                        <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&h=600&fit=crop" alt="Gold Bangles" class="product-image w-full h-full object-cover">
+                        <div class="absolute top-2 sm:top-4 left-2 sm:left-4">
+                            <span class="bg-gold text-white text-[10px] sm:text-xs px-2 sm:px-3 py-0.5 sm:py-1 rounded-full">Hot</span>
+                        </div>
+                        <div class="absolute top-2 sm:top-4 right-2 sm:right-4 sm:opacity-0 sm:group-hover:opacity-100 transition duration-300 flex sm:block gap-1 sm:gap-2 sm:space-y-2">
+                            <button class="w-8 h-8 sm:w-10 sm:h-10 bg-white rounded-full shadow-md flex items-center justify-center hover:bg-gold hover:text-white transition touch-feedback">
+                                <i data-lucide="heart" class="w-3 h-3 sm:w-4 sm:h-4"></i>
+                            </button>
+                        </div>
+                        <button class="absolute bottom-0 left-0 right-0 bg-gray-900 text-white py-2 sm:py-3 text-xs sm:text-sm sm:translate-y-full sm:group-hover:translate-y-0 transition duration-300 font-medium touch-feedback">
+                            Add to Cart
+                        </button>
+                    </div>
+                    <div class="p-2 sm:p-4">
+                        <p class="text-[10px] sm:text-xs text-gray-500 mb-0.5 sm:mb-1">22KT Gold</p>
+                        <h4 class="font-serif text-sm sm:text-lg font-semibold text-gray-900 mb-1 sm:mb-2 line-clamp-1">Traditional Gold Bangles</h4>
+                        <div class="flex items-center gap-1 sm:gap-2">
+                            <span class="text-gold font-bold text-sm sm:text-lg">₹3,20,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card group bg-gray-50 rounded-lg overflow-hidden touch-feedback stagger-item">
+                    <div class="relative overflow-hidden aspect-square">
+                        <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600&h=600&fit=crop" alt="Temple Jewelry" class="product-image w-full h-full object-cover">
+                        <div class="absolute top-2 sm:top-4 right-2 sm:right-4 sm:opacity-0 sm:group-hover:opacity-100 transition duration-300 flex sm:block gap-1 sm:gap-2 sm:space-y-2">
+                            <button class="w-8 h-8 sm:w-10 sm:h-10 bg-white rounded-full shadow-md flex items-center justify-center hover:bg-gold hover:text-white transition touch-feedback">
+                                <i data-lucide="heart" class="w-3 h-3 sm:w-4 sm:h-4"></i>
+                            </button>
+                        </div>
+                        <button class="absolute bottom-0 left-0 right-0 bg-gray-900 text-white py-2 sm:py-3 text-xs sm:text-sm sm:translate-y-full sm:group-hover:translate-y-0 transition duration-300 font-medium touch-feedback">
+                            Add to Cart
+                        </button>
+                    </div>
+                    <div class="p-2 sm:p-4">
+                        <p class="text-[10px] sm:text-xs text-gray-500 mb-0.5 sm:mb-1">Temple Collection</p>
+                        <h4 class="font-serif text-sm sm:text-lg font-semibold text-gray-900 mb-1 sm:mb-2 line-clamp-1">Lakshmi Gold Haram</h4>
+                        <div class="flex items-center gap-1 sm:gap-2">
+                            <span class="text-gold font-bold text-sm sm:text-lg">₹4,75,000</span>
+                            <span class="text-gray-400 text-xs sm:text-sm line-through">₹5,10,000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us - Mobile Grid -->
+    <section class="py-12 sm:py-20 bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8 text-center">
+                <div class="p-3 sm:p-6 stagger-item">
+                    <div class="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-3 sm:mb-4 bg-gold/20 rounded-full flex items-center justify-center">
+                        <i data-lucide="badge-check" class="w-6 h-6 sm:w-8 sm:h-8 text-gold"></i>
+                    </div>
+                    <h4 class="font-serif text-base sm:text-xl font-bold mb-1 sm:mb-2">BIS Hallmarked</h4>
+                    <p class="text-gray-400 text-xs sm:text-sm">100% certified purity guarantee</p>
+                </div>
+                <div class="p-3 sm:p-6 stagger-item">
+                    <div class="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-3 sm:mb-4 bg-gold/20 rounded-full flex items-center justify-center">
+                        <i data-lucide="refresh-cw" class="w-6 h-6 sm:w-8 sm:h-8 text-gold"></i>
+                    </div>
+                    <h4 class="font-serif text-base sm:text-xl font-bold mb-1 sm:mb-2">Lifetime Exchange</h4>
+                    <p class="text-gray-400 text-xs sm:text-sm">Easy exchange across all stores</p>
+                </div>
+                <div class="p-3 sm:p-6 stagger-item">
+                    <div class="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-3 sm:mb-4 bg-gold/20 rounded-full flex items-center justify-center">
+                        <i data-lucide="truck" class="w-6 h-6 sm:w-8 sm:h-8 text-gold"></i>
+                    </div>
+                    <h4 class="font-serif text-base sm:text-xl font-bold mb-1 sm:mb-2">Insured Shipping</h4>
+                    <p class="text-gray-400 text-xs sm:text-sm">Free delivery across India</p>
+                </div>
+                <div class="p-3 sm:p-6 stagger-item">
+                    <div class="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-3 sm:mb-4 bg-gold/20 rounded-full flex items-center justify-center">
+                        <i data-lucide="palette" class="w-6 h-6 sm:w-8 sm:h-8 text-gold"></i>
+                    </div>
+                    <h4 class="font-serif text-base sm:text-xl font-bold mb-1 sm:mb-2">Custom Designs</h4>
+                    <p class="text-gray-400 text-xs sm:text-sm">Bespoke jewelry by experts</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section - Mobile Optimized -->
+    <section id="about" class="py-12 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-center">
+                <div class="relative order-2 lg:order-1">
+                    <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=800&h=1000&fit=crop" alt="Craftsman" class="rounded-lg shadow-2xl w-full">
+                    <div class="absolute -bottom-4 -right-4 w-24 h-24 sm:w-48 sm:h-48 bg-gold/10 rounded-lg -z-10"></div>
+                    <div class="absolute -top-4 -left-4 w-24 h-24 sm:w-48 sm:h-48 border-2 border-gold/30 rounded-lg -z-10"></div>
+                </div>
+                <div class="order-1 lg:order-2">
+                    <p class="text-gold text-xs sm:text-sm tracking-[0.2em] sm:tracking-[0.3em] uppercase mb-2 sm:mb-3">Our Heritage</p>
+                    <h3 class="font-serif text-2xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4 sm:mb-6">Crafting Memories Since 1952</h3>
+                    <p class="text-gray-600 mb-4 sm:mb-6 leading-relaxed text-sm sm:text-base">
+                        For over seven decades, Shyam Jewellers has been the epitome of trust and craftsmanship in Jaipur's Johari Bazaar. What started as a small workshop has now blossomed into a luxury jewelry destination.
+                    </p>
+                    <p class="text-gray-600 mb-6 sm:mb-8 leading-relaxed text-sm sm:text-base hidden sm:block">
+                        Our master artisans combine traditional techniques with contemporary aesthetics to create pieces that tell your unique story. Every piece is a testament to our commitment to excellence.
+                    </p>
+                    <div class="grid grid-cols-3 gap-4 sm:gap-8 mb-6 sm:mb-8">
+                        <div class="text-center sm:text-left">
+                            <h4 class="font-serif text-xl sm:text-3xl font-bold text-gold">70+</h4>
+                            <p class="text-xs sm:text-sm text-gray-600">Years of Trust</p>
+                        </div>
+                        <div class="text-center sm:text-left">
+                            <h4 class="font-serif text-xl sm:text-3xl font-bold text-gold">50k+</h4>
+                            <p class="text-xs sm:text-sm text-gray-600">Happy Customers</p>
+                        </div>
+                        <div class="text-center sm:text-left">
+                            <h4 class="font-serif text-xl sm:text-3xl font-bold text-gold">100%</h4>
+                            <p class="text-xs sm:text-sm text-gray-600">Certified Gold</p>
+                        </div>
+                    </div>
+                    <button class="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 border-2 border-gray-900 text-gray-900 font-medium rounded-sm hover:bg-gray-900 hover:text-white transition duration-300 touch-feedback text-sm sm:text-base">
+                        Read Our Story
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials - Mobile Carousel -->
+    <section class="py-12 sm:py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-8 sm:mb-16">
+                <p class="text-gold text-xs sm:text-sm tracking-[0.2em] sm:tracking-[0.3em] uppercase mb-2 sm:mb-3">Testimonials</p>
+                <h3 class="font-serif text-2xl sm:text-4xl font-bold text-gray-900">What Our Clients Say</h3>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8">
+                <div class="bg-white p-4 sm:p-8 rounded-lg shadow-sm stagger-item">
+                    <div class="flex text-gold mb-3 sm:mb-4">
+                        <i data-lucide="star" class="w-3 h-3 sm:w-4 sm:h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-3 h-3 sm:w-4 sm:h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-3 h-3 sm:w-4 sm:h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-3 h-3 sm:w-4 sm:h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-3 h-3 sm:w-4 sm:h-4 fill-current"></i>
+                    </div>
+                    <p class="text-gray-600 mb-4 sm:mb-6 italic text-sm sm:text-base">"The bridal set I purchased for my daughter's wedding was absolutely stunning. The craftsmanship is exceptional and the service was impeccable."</p>
+                    <div class="flex items-center gap-3 sm:gap-4">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 font-bold text-sm sm:text-base">RS</div>
+                        <div>
+                            <h5 class="font-semibold text-gray-900 text-sm sm:text-base">Rajesh Sharma</h5>
+                            <p class="text-xs sm:text-sm text-gray-500">Jaipur</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 sm:p-8 rounded-lg shadow-sm stagger-item hidden sm:block">
+                    <div class="flex text-gold mb-3 sm:mb-4">
+                        <i data-lucide="star" class="w-3 h-3 sm:w-4 sm:h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-3 h-3 sm:w-4 sm:h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-3 h-3 sm:w-4 sm:h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-3 h-3 sm:w-4 sm:h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-3 h-3 sm:w-4 sm:h-4 fill-current"></i>
+                    </div>
+                    <p class="text-gray-600 mb-4 sm:mb-6 italic text-sm sm:text-base">"I've been a customer for 20 years. The trust and quality at Shyam Jewellers is unmatched. Their custom design service brought my vision to life."</p>
+                    <div class="flex items-center gap-3 sm:gap-4">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 font-bold text-sm sm:text-base">PG</div>
+                        <div>
+                            <h5 class="font-semibold text-gray-900 text-sm sm:text-base">Priya Gupta</h5>
+                            <p class="text-xs sm:text-sm text-gray-500">Delhi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 sm:p-8 rounded-lg shadow-sm stagger-item hidden lg:block">
+                    <div class="flex text-gold mb-3 sm:mb-4">
+                        <i data-lucide="star" class="w-3 h-3 sm:w-4 sm:h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-3 h-3 sm:w-4 sm:h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-3 h-3 sm:w-4 sm:h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-3 h-3 sm:w-4 sm:h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-3 h-3 sm:w-4 sm:h-4 fill-current"></i>
+                    </div>
+                    <p class="text-gray-600 mb-4 sm:mb-6 italic text-sm sm:text-base">"Best place for Kundan and Polki jewelry in Jaipur. The designs are unique and the pricing is transparent. Highly recommended!"</p>
+                    <div class="flex items-center gap-3 sm:gap-4">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 font-bold text-sm sm:text-base">AM</div>
+                        <div>
+                            <h5 class="font-semibold text-gray-900 text-sm sm:text-base">Anita Mehta</h5>
+                            <p class="text-xs sm:text-sm text-gray-500">Mumbai</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mobile View All Button -->
+            <div class="mt-6 text-center sm:hidden">
+                <button class="px-6 py-3 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 touch-feedback">
+                    View All Reviews
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter - Mobile Optimized -->
+    <section class="py-12 sm:py-20 bg-gold text-white">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h3 class="font-serif text-2xl sm:text-4xl font-bold mb-2 sm:mb-4">Join the Shyam Family</h3>
+            <p class="mb-4 sm:mb-8 text-white/90 text-sm sm:text-base px-4">Subscribe to receive exclusive offers, new collection previews, and jewelry care tips.</p>
+            <form class="flex flex-col sm:flex-row gap-3 sm:gap-4 max-w-lg mx-auto px-4 sm:px-0">
+                <input type="email" placeholder="Enter your email" class="flex-1 px-4 sm:px-6 py-3 sm:py-4 rounded-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-white text-sm sm:text-base">
+                <button type="submit" class="px-6 sm:px-8 py-3 sm:py-4 bg-gray-900 text-white font-medium rounded-sm hover:bg-gray-800 transition duration-300 touch-feedback text-sm sm:text-base whitespace-nowrap">
+                    Subscribe
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer - Mobile Optimized -->
+    <footer class="bg-gray-900 text-white pt-12 sm:pt-20 pb-24 sm:pb-10 safe-bottom">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-12 mb-8 sm:mb-16">
+                <!-- Brand -->
+                <div class="col-span-2 md:col-span-2 lg:col-span-1">
+                    <div class="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
+                        <div class="w-8 h-8 sm:w-10 sm:h-10 bg-gold rounded-full flex items-center justify-center text-white font-serif text-base sm:text-xl font-bold">SJ</div>
+                        <div>
+                            <h4 class="font-serif text-lg sm:text-xl font-bold">SHYAM JEWELLERS</h4>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-xs sm:text-sm mb-4 sm:mb-6">Crafting timeless elegance since 1952. Your trusted destination for authentic gold, diamond, and Kundan jewelry in Jaipur.</p>
+                    <div class="flex gap-3 sm:gap-4">
+                        <a href="#" class="w-8 h-8 sm:w-10 sm:h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gold transition touch-feedback">
+                            <i data-lucide="facebook" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 sm:w-10 sm:h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gold transition touch-feedback">
+                            <i data-lucide="instagram" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 sm:w-10 sm:h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gold transition touch-feedback">
+                            <i data-lucide="twitter" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h5 class="font-serif text-base sm:text-lg font-bold mb-3 sm:mb-6">Quick Links</h5>
+                    <ul class="space-y-2 sm:space-y-3 text-gray-400 text-xs sm:text-sm">
+                        <li><a href="#" class="hover:text-gold transition touch-feedback block py-1">About Us</a></li>
+                        <li><a href="#" class="hover:text-gold transition touch-feedback block py-1">Collections</a></li>
+                        <li><a href="#" class="hover:text-gold transition touch-feedback block py-1">New Arrivals</a></li>
+                        <li><a href="#" class="hover:text-gold transition touch-feedback block py-1">Bestsellers</a></li>
+                        <li><a href="#" class="hover:text-gold transition touch-feedback block py-1">Gift Cards</a></li>
+                    </ul>
+                </div>
+
+                <!-- Customer Service -->
+                <div>
+                    <h5 class="font-serif text-base sm:text-lg font-bold mb-3 sm:mb-6">Customer Service</h5>
+                    <ul class="space-y-2 sm:space-y-3 text-gray-400 text-xs sm:text-sm">
+                        <li><a href="#" class="hover:text-gold transition touch-feedback block py-1">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-gold transition touch-feedback block py-1">Shipping Policy</a></li>
+                        <li><a href="#" class="hover:text-gold transition touch-feedback block py-1">Returns & Exchange</a></li>
+                        <li><a href="#" class="hover:text-gold transition touch-feedback block py-1">Size Guide</a></li>
+                        <li><a href="#" class="hover:text-gold transition touch-feedback block py-1">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div class="col-span-2 sm:col-span-1">
+                    <h5 class="font-serif text-base sm:text-lg font-bold mb-3 sm:mb-6">Visit Our Store</h5>
+                    <ul class="space-y-3 sm:space-y-4 text-gray-400 text-xs sm:text-sm">
+                        <li class="flex items-start gap-2 sm:gap-3">
+                            <i data-lucide="map-pin" class="w-4 h-4 sm:w-5 sm:h-5 text-gold flex-shrink-0 mt-0.5"></i>
+                            <span>123 Johari Bazaar, Near Hawa Mahal, Jaipur, Rajasthan 302003</span>
+                        </li>
+                        <li class="flex items-center gap-2 sm:gap-3">
+                            <i data-lucide="phone" class="w-4 h-4 sm:w-5 sm:h-5 text-gold"></i>
+                            <span>+91 98765 43210</span>
+                        </li>
+                        <li class="flex items-center gap-2 sm:gap-3">
+                            <i data-lucide="mail" class="w-4 h-4 sm:w-5 sm:h-5 text-gold"></i>
+                            <span class="break-all">info@shyamjewellers.com</span>
+                        </li>
+                        <li class="flex items-center gap-2 sm:gap-3">
+                            <i data-lucide="clock" class="w-4 h-4 sm:w-5 sm:h-5 text-gold"></i>
+                            <span>Mon - Sat: 10:00 AM - 8:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-6 sm:pt-8 flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-4">
+                <p class="text-gray-500 text-xs sm:text-sm text-center sm:text-left">© 2024 Shyam Jewellers. All rights reserved.</p>
+                <div class="flex gap-4 sm:gap-6 text-xs sm:text-sm text-gray-500">
+                    <a href="#" class="hover:text-white transition touch-feedback">Privacy</a>
+                    <a href="#" class="hover:text-white transition touch-feedback">Terms</a>
+                    <a href="#" class="hover:text-white transition touch-feedback">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Navigation -->
+    <div class="bottom-nav safe-bottom">
+        <a href="#" class="flex-1 flex flex-col items-center py-3 text-gold touch-feedback">
+            <i data-lucide="home" class="w-5 h-5"></i>
+            <span class="text-[10px] mt-1">Home</span>
+        </a>
+        <a href="#collections" class="flex-1 flex flex-col items-center py-3 text-gray-400 hover:text-gold transition touch-feedback">
+            <i data-lucide="grid" class="w-5 h-5"></i>
+            <span class="text-[10px] mt-1">Shop</span>
+        </a>
+        <button onclick="toggleCart()" class="flex-1 flex flex-col items-center py-3 text-gray-400 hover:text-gold transition touch-feedback relative">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span class="absolute top-2 right-6 w-4 h-4 bg-gold text-white text-[10px] rounded-full flex items-center justify-center">2</span>
+            <span class="text-[10px] mt-1">Cart</span>
+        </button>
+        <a href="#" class="flex-1 flex flex-col items-center py-3 text-gray-400 hover:text-gold transition touch-feedback">
+            <i data-lucide="user" class="w-5 h-5"></i>
+            <span class="text-[10px] mt-1">Account</span>
+        </a>
+    </div>
+
+    <!-- Shopping Cart Sidebar - Mobile Optimized -->
+    <div id="cartSidebar" class="cart-sidebar fixed inset-y-0 right-0 w-full sm:w-96 bg-white shadow-2xl z-50 flex flex-col">
+        <div class="p-4 sm:p-6 border-b flex justify-between items-center safe-top">
+            <h3 class="font-serif text-xl sm:text-2xl font-bold">Your Cart (2)</h3>
+            <button onclick="toggleCart()" class="p-2 hover:bg-gray-100 rounded-full touch-feedback">
+                <i data-lucide="x" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+            </button>
+        </div>
+        
+        <div class="flex-1 overflow-y-auto p-4 sm:p-6">
+            <div class="space-y-4 sm:space-y-6">
+                <!-- Cart Item 1 -->
+                <div class="flex gap-3 sm:gap-4">
+                    <img src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=200&h=200&fit=crop" class="w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-lg">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-medium text-gray-900 text-sm sm:text-base truncate">Royal Kundan Necklace Set</h4>
+                        <p class="text-gold font-bold text-sm sm:text-base">₹2,45,000</p>
+                        <div class="flex items-center gap-2 mt-2">
+                            <button class="w-7 h-7 sm:w-8 sm:h-8 border rounded flex items-center justify-center touch-feedback text-sm">-</button>
+                            <span class="text-sm w-6 text-center">1</span>
+                            <button class="w-7 h-7 sm:w-8 sm:h-8 border rounded flex items-center justify-center touch-feedback text-sm">+</button>
+                        </div>
+                    </div>
+                    <button class="text-gray-400 hover:text-red-500 touch-feedback self-start p-1">
+                        <i data-lucide="trash-2" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                    </button>
+                </div>
+                
+                <!-- Cart Item 2 -->
+                <div class="flex gap-3 sm:gap-4">
+                    <img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=200&h=200&fit=crop" class="w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-lg">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-medium text-gray-900 text-sm sm:text-base truncate">Solitaire Engagement Ring</h4>
+                        <p class="text-gold font-bold text-sm sm:text-base">₹1,85,000</p>
+                        <div class="flex items-center gap-2 mt-2">
+                            <button class="w-7 h-7 sm:w-8 sm:h-8 border rounded flex items-center justify-center touch-feedback text-sm">-</button>
+                            <span class="text-sm w-6 text-center">1</span>
+                            <button class="w-7 h-7 sm:w-8 sm:h-8 border rounded flex items-center justify-center touch-feedback text-sm">+</button>
+                        </div>
+                    </div>
+                    <button class="text-gray-400 hover:text-red-500 touch-feedback self-start p-1">
+                        <i data-lucide="trash-2" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Cart Suggestions -->
+            <div class="mt-6 sm:mt-8 pt-6 border-t">
+                <p class="text-sm font-medium text-gray-900 mb-3">You might also like</p>
+                <div class="flex gap-3 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0">
+                    <div class="flex-shrink-0 w-24 sm:w-32">
+                        <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=200&h=200&fit=crop" class="w-full aspect-square object-cover rounded-lg mb-2">
+                        <p class="text-xs text-gray-600 truncate">Gold Bangles</p>
+                        <p class="text-xs text-gold font-bold">₹3,20,000</p>
+                    </div>
+                    <div class="flex-shrink-0 w-24 sm:w-32">
+                        <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=200&h=200&fit=crop" class="w-full aspect-square object-cover rounded-lg mb-2">
+                        <p class="text-xs text-gray-600 truncate">Temple Haram</p>
+                        <p class="text-xs text-gold font-bold">₹4,75,000</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="border-t p-4 sm:p-6 space-y-3 sm:space-y-4 safe-bottom bg-white">
+            <div class="flex justify-between items-center text-base sm:text-lg">
+                <span class="text-gray-600">Subtotal</span>
+                <span class="font-bold text-gray-900">₹4,30,000</span>
+            </div>
+            <p class="text-xs sm:text-sm text-gray-500">Shipping and taxes calculated at checkout</p>
+            <button class="w-full py-3 sm:py-4 bg-gold text-white font-medium rounded-lg hover:bg-yellow-600 transition touch-feedback text-sm sm:text-base">
+                Checkout
+            </button>
+            <button onclick="toggleCart()" class="w-full py-3 sm:py-4 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 transition touch-feedback text-sm sm:text-base">
+                Continue Shopping
+            </button>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div id="overlay" class="fixed inset-0 bg-black/50 z-40 hidden backdrop-blur-sm transition-opacity" onclick="closeAll()"></div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-20 sm:bottom-8 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white px-4 sm:px-6 py-3 rounded-lg shadow-xl z-50 translate-y-20 opacity-0 transition-all duration-300 flex items-center gap-3">
+        <i data-lucide="check-circle" class="w-5 h-5 text-green-400"></i>
+        <span class="text-sm font-medium" id="toastMessage">Added to cart!</span>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Hero Slider
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots = document.querySelectorAll('.slider-dot');
+
+        function changeSlide(index) {
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            dots[currentSlide].style.backgroundColor = 'rgba(255,255,255,0.5)';
+            
+            currentSlide = index;
+            
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+            dots[currentSlide].style.backgroundColor = 'white';
+        }
+
+        // Auto slide
+        setInterval(() => {
+            let nextSlide = (currentSlide + 1) % slides.length;
+            changeSlide(nextSlide);
+        }, 5000);
+
+        // Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const overlay = document.getElementById('overlay');
+            const isOpen = menu.classList.contains('open');
+            
+            if (isOpen) {
+                menu.classList.remove('open');
+                overlay.classList.add('hidden');
+                document.body.style.overflow = '';
+            } else {
+                menu.classList.add('open');
+                overlay.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        // Cart Sidebar
+        function toggleCart() {
+            const cart = document.getElementById('cartSidebar');
+            const overlay = document.getElementById('overlay');
+            const isOpen = cart.classList.contains('open');
+            
+            if (isOpen) {
+                cart.classList.remove('open');
+                overlay.classList.add('hidden');
+                document.body.style.overflow = '';
+            } else {
+                cart.classList.add('open');
+                overlay.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeAll() {
+            document.getElementById('mobileMenu').classList.remove('open');
+            document.getElementById('cartSidebar').classList.remove('open');
+            document.getElementById('overlay').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = message;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3000);
+        }
+
+        // Add to Cart Buttons
+        document.querySelectorAll('.product-card button').forEach(btn => {
+            if (btn.textContent.includes('Add to Cart')) {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    showToast('Added to cart successfully!');
+                });
+            }
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 50) {
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+            
+            // Hide/show bottom nav on scroll
+            const bottomNav = document.querySelector('.bottom-nav');
+            if (bottomNav) {
+                if (currentScroll > lastScroll && currentScroll > 100) {
+                    bottomNav.style.transform = 'translateY(100%)';
+                } else {
+                    bottomNav.style.transform = 'translateY(0)';
+                }
+            }
+            
+            lastScroll = currentScroll;
+            
+            // Trigger stagger animations
+            const staggerItems = document.querySelectorAll('.stagger-item');
+            staggerItems.forEach((item, index) => {
+                const rect = item.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 50) {
+                    setTimeout(() => {
+                        item.classList.add('visible');
+                    }, index * 100);
+                }
+            });
+        });
+
+        // Initial animation trigger
+        window.addEventListener('load', () => {
+            const staggerItems = document.querySelectorAll('.stagger-item');
+            staggerItems.forEach((item, index) => {
+                if (item.getBoundingClientRect().top < window.innerHeight) {
+                    setTimeout(() => {
+                        item.classList.add('visible');
+                    }, index * 100);
+                }
+            });
+        });
+
+        // Touch feedback optimization
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('touchstart', function() {
+                this.style.opacity = '0.7';
+            });
+            el.addEventListener('touchend', function() {
+                this.style.opacity = '1';
+            });
+        });
+    </script>
+</body>
+                          </html>
